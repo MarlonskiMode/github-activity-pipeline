@@ -1,0 +1,34 @@
++---------------------------------------------------------------------------------+
+|                         GitHub Activity Pipeline                                |
++---------------------------------------------------------------------------------+
+
+  +--------------+     +--------------+     +--------------------------------------------+
+  |  GitHub API  |     |   AWS S3     |     |              Snowflake                     |
+  |              |     |              |     |                                            |
+  | Pull Requests|     |  raw/        |     |  +----------+  +----------+  +----------+ |
+  | Issues       |---->|  pull_reqs/  |---->|  |  Bronze  |->|  Silver  |->|   Gold   | |
+  | Commits      |     |  issues/     |     |  |  VARIANT |  | Flattened|  |  Star    | |
+  |              |     |  commits/    |     |  |  raw JSON|  |  & dedup |  |  Schema  | |
+  +--------------+     +--------------+     |  +----------+  +----------+  +----+-----+ |
+                                            +---------------------------------------+----+
+                                                                                    |
+                                                                                    v
+  +--------------------------------------+          +----------------------------------+
+  |           Apache Airflow             |          |           Power BI               |
+  |         (Docker . @daily)            |          |                                  |
+  |                                      |          |  Activity Overview               |
+  |  Extract --> Bronze --> Silver --> Gold         |  PR Analysis                     |
+  |                                      |          |  Contributor Analysis            |
+  |  (orchestrates entire pipeline)      |          +----------------------------------+
+  +--------------------------------------+          
+
+
+  Layer         Technology          Purpose
+  ---------     --------------      ------------------------------------------
+  Source        GitHub REST API     PRs, issues, commits -- microsoft/vscode
+  Landing       AWS S3              Raw JSON, partitioned by date
+  Orchestration Apache Airflow      Schedules and chains all tasks daily
+  Raw           Snowflake Bronze    Immutable JSON as VARIANT
+  Staging       Snowflake Silver    Flattened, typed, deduplicated
+  Serving       Snowflake Gold      Star schema for BI (dims + facts)
+  Reporting     Power BI Desktop    4-page contributor & activity report
