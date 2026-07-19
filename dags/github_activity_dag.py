@@ -1,4 +1,9 @@
-import os
+"""Daily GitHub activity pipeline: extract → bronze → silver → gold.
+
+One-time Snowflake bootstrap (database, stage, DDL, dim_date seed) lives under
+sql/setup/ and sql/ddl/ — run those manually before enabling this DAG.
+"""
+
 import sys
 from datetime import datetime, timedelta
 
