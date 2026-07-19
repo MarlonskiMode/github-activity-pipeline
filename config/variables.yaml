@@ -1,0 +1,9 @@
+# Optional Airflow Variables (Admin → Variables).
+# The DAG currently uses data_interval_start for incremental windows;
+# these are documented for local testing / future control-table work.
+
+# github_owner: microsoft
+# github_repo: vscode
+# s3_bucket: github-activity-pipeline-mk
+# s3_prefix: raw
+# last_run_timestamp: "2026-04-01T00:00:00Z"

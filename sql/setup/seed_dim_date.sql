@@ -1,5 +1,6 @@
 -- ============================================================
--- GOLD: Populate dim_date (one-time, covers 2020-2030)
+-- ONE-TIME SETUP: Populate gold.dim_date (covers 2020-2030)
+-- Not part of the daily Airflow DAG — run after gold DDL.
 -- ============================================================
 
 USE DATABASE github_activity;

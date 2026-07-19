@@ -1,0 +1,21 @@
+# Example Airflow connections for local Docker.
+# Create these in the Airflow UI (Admin → Connections) or via CLI.
+# Secrets belong in environment variables / a secrets backend — not in git.
+
+# snowflake_default:
+#   conn_type: snowflake
+#   login: ${SNOWFLAKE_USER}
+#   password: ${SNOWFLAKE_PASSWORD}
+#   schema: bronze
+#   extra:
+#     account: ${SNOWFLAKE_ACCOUNT}
+#     warehouse: ${SNOWFLAKE_WAREHOUSE}
+#     database: ${SNOWFLAKE_DATABASE}
+#     region: ca-central-1
+#
+# aws_default:
+#   conn_type: aws
+#   login: ${AWS_ACCESS_KEY_ID}
+#   password: ${AWS_SECRET_ACCESS_KEY}
+#   extra:
+#     region_name: ca-central-1

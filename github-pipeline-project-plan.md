@@ -12,37 +12,44 @@ github-activity-pipeline/
 ├── dags/
 │   └── github_activity_dag.py
 ├── scripts/
-│   ├── extract/
-│   │   ├── pull_requests.py
-│   │   ├── issues.py
-│   │   └── commits.py
-│   ├── load/
-│   │   └── s3_to_snowflake.py
-│   └── transform/
-│       ├── bronze_to_silver.sql
-│       └── silver_to_gold.sql
+│   └── extract/
+│       ├── __init__.py
+│       ├── pull_requests.py
+│       ├── issues.py
+│       └── commits.py
 ├── sql/
+│   ├── setup/                         # one-time Snowflake bootstrap
+│   │   ├── 00_database_schemas.sql
+│   │   ├── 01_external_stage.sql
+│   │   └── seed_dim_date.sql
 │   ├── ddl/
 │   │   ├── bronze_tables.sql
 │   │   ├── silver_tables.sql
 │   │   └── gold_tables.sql
-│   └── dml/
+│   └── dml/                           # daily loads run by the DAG
+│       ├── copy_raw_pull_requests.sql
+│       ├── copy_raw_issues.sql
+│       ├── copy_raw_commits.sql
 │       ├── flatten_pull_requests.sql
 │       ├── flatten_issues.sql
 │       ├── flatten_commits.sql
 │       ├── load_dim_user.sql
 │       ├── load_dim_repo.sql
-│       ├── load_dim_date.sql
 │       ├── load_fact_pull_requests.sql
 │       ├── load_fact_issues.sql
 │       └── load_fact_commits.sql
 ├── config/
-│   ├── connections.yaml
+│   ├── connections.yaml               # example Airflow connection notes
 │   └── variables.yaml
 ├── docker-compose.yaml
+├── Dockerfile
 ├── requirements.txt
+├── .env.example
 └── README.md
 ```
+
+> Load/transform SQL lives under `sql/dml/` (executed by `SnowflakeOperator`).
+> There is no separate `scripts/load` or `scripts/transform` package.
 
 ---
 
